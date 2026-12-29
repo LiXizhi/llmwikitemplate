@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "timezone": "Asia/Shanghai",
+  "defaultTaskSource": null,
+  "defaultCalendarSource": null,
+  "hooks": { "online": false, "offline": false },
+  "sources": [
+    {
+      "id": "dingtalk-tasks",
+      "platform": "dingtalk",
+      "type": "task",
+      "organization": "",
+      "account": { "mode": "self", "profile": null },
+      "target": { "kind": "self" },
+      "enabled": false,
+      "read": true,
+      "write": true
+    },
+    {
+      "id": "dingtalk-calendar",
+      "platform": "dingtalk",
+      "type": "calendar",
+      "organization": "",
+      "account": { "mode": "self", "profile": null },
+      "target": { "kind": "primary-calendar" },
+      "enabled": false,
+      "read": true,
+      "write": true
+    },
+    {
+      "id": "feishu-tasks",
+      "platform": "feishu",
+      "type": "task",
+      "organization": "",
+      "account": { "mode": "self", "profile": null },
+      "target": { "kind": "self" },
+      "enabled": false,
+      "read": true,
+      "write": true
+    },
+    {
+      "id": "feishu-calendar",
+      "platform": "feishu",
+      "type": "calendar",
+      "organization": "",
+      "account": { "mode": "self", "profile": null },
+      "target": { "kind": "primary-calendar" },
+      "enabled": false,
+      "read": true,
+      "write": true
+    },
+    {
+      "id": "dingtalk-project-issues",
+      "platform": "dingtalk",
+      "type": "project-board",
+      "organization": "",
+      "account": { "mode": "self", "profile": null },
+      "target": {
+        "kind": "project-registry",
+        "path": "../project-management/registry.json",
+        "group": ""
+      },
+      "enabled": false,
+      "read": true,
+      "write": true
+    },
+    {
+      "id": "feishu-project-issues",
+      "platform": "feishu",
+      "type": "project-board",
+      "organization": "",
+      "account": { "mode": "self", "profile": null },
+      "target": {
+        "kind": "project-registry",
+        "path": "../project-management/registry.json",
+        "group": ""
+      },
+      "enabled": false,
+      "read": true,
+      "write": true
+    }
+  ]
+}

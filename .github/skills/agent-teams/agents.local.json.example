@@ -1,0 +1,3 @@
+{
+  "_comment": "Copy to agents.local.json (git-ignored). Per-agent machine paths and channel overrides only. No secrets, and no IDs copied from someone else's brain."
+}

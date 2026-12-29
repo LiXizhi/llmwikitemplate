@@ -1,0 +1,3 @@
+{
+  "_comment": "Register the owner's active git repos. Paths may be native absolute paths, or the portable /mnt/<drive>/... form (Windows translates to <drive>:/...; macOS maps onto ~/... when that top folder already exists). 'stage': 'all' = git add -A (default); 'tracked' = git add -u — use tracked for a second brain that sits next to untracked private files. 'branch' is optional; omit to use the current branch. See projects.example.json."
+}

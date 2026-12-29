@@ -1,0 +1,13 @@
+{
+  "_comment": "Copy entries into projects.json. Replace the placeholders. Do not commit someone else's repo list.",
+  "docs-brain": {
+    "path": "/mnt/c/work/MyDocs",
+    "stage": "tracked",
+    "scope": "wiki"
+  },
+  "app": {
+    "path": "/mnt/c/work/app",
+    "stage": "all",
+    "scope": "app"
+  }
+}

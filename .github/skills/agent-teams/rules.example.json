@@ -1,0 +1,11 @@
+[
+  {
+    "id": "status",
+    "enabled": false,
+    "channel": "team-bot",
+    "audience": "project-room",
+    "prefix": "/status",
+    "mode": "draft",
+    "instruction": "Give a short update using only published milestones. Ask the project owner about uncertain dates."
+  }
+]

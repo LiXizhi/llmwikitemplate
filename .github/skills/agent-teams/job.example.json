@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "days": ["MO", "TU", "WE", "TH", "FR"],
+  "time": "09:00",
+  "timezone": "Etc/UTC",
+  "task": "Review the shared wiki index and recent changes. Draft three priorities with sources in your own handoff. Flag missing evidence. Keep the report inside this brain."
+}

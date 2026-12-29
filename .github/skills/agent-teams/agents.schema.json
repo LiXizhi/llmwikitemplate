@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentTeams agents.json",
+  "type": "object",
+  "required": ["version", "agents"],
+  "properties": {
+    "version": { "type": "integer" },
+    "owner": { "type": "object" },
+    "platform": { "type": "object" },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "displayName", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "displayName": { "type": "string" },
+          "title": { "type": "string" },
+          "role": { "type": "string" },
+          "status": { "enum": ["active", "paused", "retired"] },
+          "description": { "type": "string" },
+          "products": { "type": "array", "items": { "type": "string" } },
+          "grok": { "type": "object" },
+          "dingtalk": { "type": "object" },
+          "docs": { "type": "object" },
+          "routines": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "conventions": { "type": "object" }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "wiki-gdrive": {
+    "local": "_wiki",
+    "remote": "gdrive:__BRAIN_NAME__/_wiki",
+    "direction": "push"
+  },
+  "notes-gdrive": {
+    "local": "notes",
+    "remote": "gdrive:__BRAIN_NAME__/notes",
+    "direction": "push"
+  },
+  "draft-gdrive": {
+    "local": "_draft",
+    "remote": "gdrive:__BRAIN_NAME__/_draft",
+    "direction": "push",
+    "enabled": false
+  },
+  "wiki-onedrive": {
+    "local": "_wiki",
+    "remote": "onedrive:__BRAIN_NAME__/_wiki",
+    "direction": "push",
+    "enabled": false
+  },
+  "notes-onedrive": {
+    "local": "notes",
+    "remote": "onedrive:__BRAIN_NAME__/notes",
+    "direction": "push",
+    "enabled": false
+  },
+  "draft-onedrive": {
+    "local": "_draft",
+    "remote": "onedrive:__BRAIN_NAME__/_draft",
+    "direction": "push",
+    "enabled": false
+  }
+}

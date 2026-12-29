@@ -1,0 +1,52 @@
+{
+  "wiki-gdrive": {
+    "local": "_wiki",
+    "remote": "gdrive:__BRAIN_NAME__/_wiki",
+    "direction": "push"
+  },
+  "notes-gdrive": {
+    "local": "notes",
+    "remote": "gdrive:__BRAIN_NAME__/notes",
+    "direction": "push"
+  },
+  "draft-gdrive": {
+    "local": "_draft",
+    "remote": "gdrive:__BRAIN_NAME__/_draft",
+    "direction": "push"
+  },
+  "wiki-onedrive": {
+    "local": "_wiki",
+    "remote": "onedrive:__BRAIN_NAME__/_wiki",
+    "direction": "push"
+  },
+  "notes-onedrive": {
+    "local": "notes",
+    "remote": "onedrive:__BRAIN_NAME__/notes",
+    "direction": "push"
+  },
+  "draft-onedrive": {
+    "local": "_draft",
+    "remote": "onedrive:__BRAIN_NAME__/_draft",
+    "direction": "push"
+  },
+  "wendang-onedrive": {
+    "local": "我的文档",
+    "remote": "onedrive:__BRAIN_NAME__/我的文档",
+    "direction": "push"
+  },
+  "documents-gdrive": {
+    "local": "Documents",
+    "remote": "gdrive:__BRAIN_NAME__/Documents",
+    "direction": "push"
+  },
+  "docs-gdrive": {
+    "local": "_docs",
+    "remote": "gdrive:__BRAIN_NAME__/_docs",
+    "direction": "push"
+  },
+  "outside-repo-pull": {
+    "local": "c:/path/to/some-folder",
+    "remote": "gdrive:Backups/some-folder",
+    "direction": "pull"
+  }
+}

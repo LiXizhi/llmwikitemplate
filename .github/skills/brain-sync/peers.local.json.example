@@ -1,0 +1,6 @@
+{
+  "_comment": "Copy to peers.local.json (gitignored) to override machine-specific fields, e.g. where a peer repo lives on this computer.",
+  "peers": {
+    "example-peer": { "path": "/absolute/path/to/PeerBrain" }
+  }
+}

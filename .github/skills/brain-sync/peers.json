@@ -1,0 +1,9 @@
+{
+  "self": {
+    "name": "__BRAIN_NAME__",
+    "owner": "__OWNER__",
+    "description": "__OWNER_CONTEXT__",
+    "interests": "__INTERESTS__"
+  },
+  "peers": {}
+}

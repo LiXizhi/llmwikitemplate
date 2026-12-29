@@ -1,0 +1,12 @@
+{
+  "peer": "team",
+  "repositories": [
+    {
+      "id": "sample",
+      "directory": "sample",
+      "label": "Sample project",
+      "scopes": [{"directory": "docs/public", "wiki": "sample"}],
+      "exclude": ["docs/public/drafts/*"]
+    }
+  ]
+}

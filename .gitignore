@@ -1,0 +1,81 @@
+# Only these root entries are candidates for version control.
+/*
+!/.gitattributes
+!/.gitignore
+!/AGENTS.md
+!/CLAUDE.md
+!/LICENSE
+!/README.md
+!/SKILL.md
+!/.github/
+!/_wiki/
+!/_docs/
+!/_project_docs/
+!/docs/
+!/scripts/
+!/notes/
+/_draft/
+*.local.json
+.env
+.env.*
+*.pem
+*.key
+
+# brain-sync: machine-specific peer paths stay local
+.github/skills/brain-sync/peers.local.json
+
+# Tool and runtime artifacts
+.claude/
+.codex/
+.cursor/
+.gstack/
+.obsidian/
+.py*/
+.trae*/
+.venv/
+*.pyc
+__pycache__/
+tmp/
+
+# Sensitive account notes — never commit
+notes/account/**
+!notes/account/README.md
+
+# Personal diary entries (raw). Keep the README.
+notes/Diary/**
+!notes/Diary/README.md
+
+# Linked cloud-drive folders — WPS junctions on Windows, OneDrive /
+# Google Drive symlinks on Mac. Add more names before running
+# scripts/link-cloud-drive.* so git status stays clean.
+我的文档
+我的PPT
+我的表格
+Documents
+Books
+images
+sales
+
+# Local raw sources the owner may drop in (cloud-drive folders, dumps)
+# Track only _docs/ markdown mirrors, not the binaries.
+*.docx
+*.pptx
+*.xlsx
+*.xls
+*.pdf
+*.zip
+*.mp4
+*.png
+*.jpg
+*.jpeg
+*.webp
+!_wiki/**/*.png
+!_wiki/**/*.jpg
+
+# Agent Teams instance data stays local
+.github/skills/agent-teams/agents.local.json
+.github/skills/agent-teams/memory/
+
+# Reserved mirror paths must match the files recorded in its manifest.
+!/_project_docs/**/*.md
+!/_project_docs/**/*.html
