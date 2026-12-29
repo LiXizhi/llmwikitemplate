@@ -105,7 +105,7 @@ def print_payload(ident: dict, name: str, owner: str, dest: Path) -> None:
     print("  - notes/account/、密钥、token、密码（gitignored，clone 带不走）")
     print("  - 日记原文、薪酬、人事评价（上游本就不该有）")
     print("  - 向上游 push 的权限（upstream 只拉）")
-    print("  - 他人 AgentTeams 花名册（create 后换成空表）")
+    print("  - 他人 AgentTeams 花名册（create 后仅保留通用主角色 main）")
     print("之后:")
     print("  - 个人脑 = 公司 wiki 超集；对齐用 fork-brain align + brain-sync")
     print("  - 回推公司必须 share: [upstream] 并按 brain-sync 去敏")
@@ -119,24 +119,21 @@ def cmd_plan(args) -> None:
     print("\n未加 --yes 的 create 不会写盘。先得到用户同意。")
 
 
-def empty_agents_json(path: Path) -> None:
+def reset_agents_json(path: Path) -> None:
     if not path.exists():
         return
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        data = {}
-    if isinstance(data, dict):
-        if "agents" in data:
-            data["agents"] = []
-        elif "team" in data:
-            data["team"] = []
-        else:
-            data = {"agents": []}
-    else:
-        data = {"agents": []}
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"cleared AgentTeams roster: {path.as_posix()}")
+    # The source roster may belong to another user. Rebuild from clean defaults.
+    dump_json(path, {
+        "version": 1,
+        "owner": {},
+        "agents": [{
+            "id": "main",
+            "displayName": "Main",
+            "role": "协助团队查阅、整理和维护共享知识库，引用来源，遵循仓库 AGENTS.md 和当前用户的授权范围。",
+            "status": "active",
+        }],
+    })
+    print(f"reset AgentTeams roster to main: {path.as_posix()}")
 
 
 def insert_fm_fields(text: str, fields: dict[str, str]) -> str:
@@ -271,7 +268,7 @@ def cmd_create(args) -> None:
         git(dest, "remote", "set-url", "--push", "upstream", "DO-NOT-PUSH-TO-UPSTREAM")
     write_peers(dest, ident, args.name, args.owner)
     for rel in AGENT_JSON_CANDIDATES:
-        empty_agents_json(dest / rel)
+        reset_agents_json(dest / rel)
     n = stamp_wiki(dest, ident["name"])
     print(f"stamped synced_from on {n} wiki pages that lacked it")
     print(f"\ncreated {dest}")

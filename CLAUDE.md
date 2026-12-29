@@ -199,7 +199,9 @@ brain sync. Never publish personal state to either public template.
 ### Agent Teams — "AgentTeams" / "我有哪些 Agent" / "用某 Agent 发消息"
 Follow **`.github/skills/agent-teams/SKILL.md`** to maintain the owner's agent
 roster and optional channels, and to send as a named agent's robot when asked.
-The template ships an empty roster, offline tooling and disabled examples.
+The default roster contains only `main`, the current assistant. It has no
+account bindings, scheduled jobs or automatic replies. Add other roles only
+when requested. Never import a personal roster during a template update.
 
 ### Online / offline — "上班" / "开工" / "online" / "下班" / "睡觉" / "offline"
 First return a real status for the registered repos, then pull (online) or

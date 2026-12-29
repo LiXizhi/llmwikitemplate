@@ -200,7 +200,8 @@ If the user gave a `--remote`, add it and ask before `git push`.
 
 ### 6. Hand off
 
-Offer optional shared roles using [Agent Teams](.github/skills/agent-teams/PORTABLE.md).
+Verify that `.github/skills/agent-teams/agents.json` contains only the generic
+`main` persona with no external bindings. Offer optional shared roles using [Agent Teams](.github/skills/agent-teams/PORTABLE.md).
 Leave jobs and channels off unless the owner asks to activate them.
 
 Tell the user, in their language:

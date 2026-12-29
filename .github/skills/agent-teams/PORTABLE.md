@@ -7,6 +7,10 @@ A chat with read-only access can return a proposed patch for review.
 
 ## Start or recover
 
+A fresh brain has one persona, `main`, for the current assistant. Its active
+status allows local work only. It has no external identity or scheduled jobs.
+Run `python3 team.py recover main` in this folder to inspect it.
+
 1. Read the root `AGENTS.md`, then this folder's `agents.json`. Select the exact
    stable ID requested by the owner. Stop if missing, ambiguous or inactive.
    For a new assistant, append a record like
@@ -135,4 +139,4 @@ edits. Keep one scheduler owner per job across all clones.
 After cloning, recover the requested ID, validate sources, rebind local accounts
 and compare native jobs before resuming. Never activate from Git alone.
 Do not share this entire working directory as a template. Distribute the
-clean starter with empty roster, examples, helper and protocol only.
+clean starter with only the default `main` persona, examples, helper and protocol only.

@@ -1,5 +1,12 @@
 {
   "version": 1,
   "owner": {},
-  "agents": []
+  "agents": [
+    {
+      "id": "main",
+      "displayName": "Main",
+      "role": "协助团队查阅、整理和维护共享知识库，引用来源，遵循仓库 AGENTS.md 和当前用户的授权范围。",
+      "status": "active"
+    }
+  ]
 }

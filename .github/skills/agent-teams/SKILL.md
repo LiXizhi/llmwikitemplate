@@ -27,7 +27,7 @@ They are needed only for live features such as native jobs or delivery.
 - “Send as …” → use the named identity instructions below. One-off sends
   do not activate a persona.
 
-维护使用者自己的 AI 助手名单、职责，以及可选的对外通道。模板从空名单开始；
+维护使用者自己的 AI 助手名单、职责，以及可选的对外通道。默认仅有通用主角色 `main`，由当前助手担任。
 不带原作者的机器人、组织、账号、联系人或记忆，也不自动创建或启动机器人。
 
 > **When to activate:** "我有哪些 Agent"、"AgentTeams"、"用某个 Agent 发钉钉"、
@@ -37,7 +37,7 @@ They are needed only for live features such as native jobs or delivery.
 
 | 文件 | 用途 |
 |---|---|
-| `agents.json` | 使用者填写的助手名单；模板中 `owner` 和 `agents` 为空 |
+| `agents.json` | 使用者填写的助手名单；默认 `owner` 为空，`agents` 仅含未绑定账号的 `main` |
 | `agents.schema.json` | 名单结构；保留跨平台扩展字段 |
 | `agents.local.json.example` | 空的本机配置起点 |
 | `agents.local.json` | 本机路径与覆盖项，git-ignored |
@@ -105,7 +105,7 @@ verified capabilities for that channel.
 
 ## 分享此技能
 
-从干净模板分享协议、示例、离线工具、schema 和空名单。排除整个工作中的 `team/`。
+从干净模板分享协议、示例、离线工具、schema 和仅含 `main` 的默认名单。排除整个工作中的 `team/`。
 不要打包已经用过的整个目录。真实 `owner`、`agents`、平台 ID、人员/群组 ID、
 组织名、私人文档链接、本机路径、启动脚本、记忆、日志和凭据都应排除。
 即使某个平台 ID 不是密钥，也不应作为模板示例传播。

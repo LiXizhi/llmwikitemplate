@@ -83,7 +83,7 @@ python .github/skills/fork-brain/fork_brain.py plan --name ZhangSanDocs --owner 
 python .github/skills/fork-brain/fork_brain.py create --name ZhangSanDocs --owner "张三" --dest ../ZhangSanDocs --yes
 ```
 
-脚本：clone 公司仓 → `origin` 改名为 `upstream` 且禁止 push → 写 `peers.json` → 清空 sync state → 给无 `synced_from:` 的页打来源 → 抽掉他人 Agent 花名册。
+脚本：clone 公司仓 → `origin` 改名为 `upstream` 且禁止 push → 写 `peers.json` → 清空 sync state → 给无 `synced_from:` 的页打来源 → 将已有 Agent 花名册重置为仅含通用主角色 `main` 的默认名单。
 
 改派生仓 `AGENTS.md` / `README`：这是此人的私人脑、公司 wiki 的超集、日常用这个仓。`CLAUDE.md` 保持 `@AGENTS.md`。
 

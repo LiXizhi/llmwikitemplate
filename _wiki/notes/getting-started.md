@@ -53,7 +53,7 @@ maintains `_wiki/`. Schema: [[llm-wiki]] and `AGENTS.md`.
 - `.github/skills/backup-to-cloud-drive/` — wiki → WPS backup (Windows)
 - `.github/skills/rclone-sync/` — Google Drive / OneDrive copy via rclone
 - `.github/skills/fork-brain/` — fork a personal superset from a live company wiki
-- `.github/skills/agent-teams/` — empty assistant roster; send as a named agent once filled in
+- `.github/skills/agent-teams/` — one default persona, `main`. Add roles or connect a bot only when requested
 - `.github/skills/online-offline/` — 上班 pull / 下班 review, commit, push
 - `.github/skills/git-sync-projects/` — repo registry (empty) and optional mechanical sync
 - `.github/skills/second-brain-git-review/` — review gate before publishing this brain

@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import sys
@@ -39,6 +40,22 @@ class TemplateTests(unittest.TestCase):
         self.command(self.source, sys.executable, '-B', 'scripts/init_brain.py',
                      '--name', 'Example', '--dest', self.dest, '--peer-name', 'team',
                      '--peer-path', self.team, *args, expected=expected)
+
+    def test_main_only_defaults(self):
+        roster = Path(".github/skills/agent-teams/agents.json")
+        expected = json.loads((self.source / roster).read_text(encoding="utf-8"))
+        self.assertEqual(expected["owner"], {})
+        self.assertEqual([a["id"] for a in expected["agents"]], ["main"])
+        self.assertEqual(set(expected["agents"][0]), {"id", "displayName", "role", "status"})
+        for kind in ("personal", "company"):
+            self.dest = self.root / kind
+            self.install("--kind", kind, "--no-git")
+            self.assertEqual(json.loads((self.dest / roster).read_text(encoding="utf-8")), expected)
+        fork = runpy.run_path(str(self.source / ".github/skills/fork-brain/fork_brain.py"))
+        copied = self.dest / roster
+        copied.write_text('{"owner":{"name":"Example"},"agents":[{"id":"other"}]}')
+        fork["reset_agents_json"](copied)
+        self.assertEqual(json.loads(copied.read_text(encoding="utf-8")), expected)
 
     def test_install_isolated(self):
         extras = ['notes/account/hidden.md', 'notes/Diary/entry.md', '_draft/test.md',

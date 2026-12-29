@@ -16,7 +16,12 @@ class TeamTests(unittest.TestCase):
                         "--name", "Demo", "--dest", self.root, "--no-git"],
                        check=True, capture_output=True)
         self.skill = self.root / ".github/skills/agent-teams"
-        self.assertEqual(self.cli("list"), [])
+        self.assertEqual(self.cli("list"), [
+            {"id": "main", "displayName": "Main", "status": "active"}])
+        main = self.cli("recover", "main")
+        self.assertTrue(main["role"])
+        for field in ("jobs", "rules", "memory", "teamMemory", "handoffs", "localReferences"):
+            self.assertFalse(main[field])
         self.assertEqual(self.cli("plan")["jobs"], [])
         self.agents = [{"id": k, "displayName": k.title(), "status": "active", "role": k}
                        for k in ("editor", "researcher")]
